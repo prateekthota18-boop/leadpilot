@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏥 Clinic Lead Finder
 
-## Getting Started
+A powerful full-stack dashboard built for agencies to find skincare clinics without websites and manage them as leads.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Smart Search**: Find skin clinics in any location using Google Maps data (via SerpAPI).
+- **Auto-Filtering**: Automatically identifies clinics without websites (high-conversion prospects).
+- **Lead CRM**: Manage statuses (New, Contacted, Interested, etc.) and add custom notes.
+- **WhatsApp Integration**: Single-click to open WhatsApp with a pre-filled outreach message.
+- **Data Export**: Download all your leads as a CSV file for cold calling or email campaigns.
+- **Premium UI**: Modern dark-themed dashboard built with Next.js, Tailwind CSS, and Lucide icons.
+
+## 🛠️ Tech Stack
+
+- **Frontend**: Next.js 15 (App Router), Tailwind CSS
+- **Backend**: Next.js Route Handlers (Node.js)
+- **Database**: Supabase
+- **API**: SerpAPI (Google Local Results)
+
+## 📂 Folder Structure
+
+```text
+clinic-lead-finder/
+├── app/                  # Next.js App Router
+│   ├── api/              # API Routes (Search, Leads, Stats, Export)
+│   ├── leads/            # Leads management page
+│   ├── search/           # Clinic search page
+│   ├── globals.css       # Premium dark theme styles
+│   ├── layout.tsx        # Main layout with Sidebar
+│   └── page.tsx          # Dashboard overview
+├── components/           # Reusable UI components
+├── lib/                  # Utilities (Supabase client, Types)
+├── public/               # Static assets
+├── .env.local            # Environment variables (API Keys)
+└── supabase-schema.sql   # SQL to set up your database
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Local Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Clone & Install
+```bash
+cd clinic-lead-finder
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. Configure Environment Variables
+Rename `.env.local.example` to `.env.local` and fill in your keys:
+- **Supabase**: Create a project at [supabase.com](https://supabase.com).
+- **SerpAPI**: Get a key at [serpapi.com](https://serpapi.com).
 
-## Learn More
+### 3. Setup Database
+Go to your Supabase SQL Editor and run the contents of `supabase-schema.sql`.
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔑 API Keys Guide
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Supabase URL & Anon Key**: Found in `Project Settings` -> `API` on Supabase.
+2. **SerpAPI Key**: Found in your [Dashboard](https://serpapi.com/dashboard) after signing up.
 
-## Deploy on Vercel
+## 📄 License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
